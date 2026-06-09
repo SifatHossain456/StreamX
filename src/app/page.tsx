@@ -1,101 +1,130 @@
-import Image from "next/image";
+import CreateStreamForm from "@/components/CreateStreamForm";
+import StreamList from "@/components/StreamList";
+import FaucetButton from "@/components/FaucetButton";
+
+const steps = [
+  {
+    number: "01",
+    title: "Create Stream",
+    description: "Lock tokens, set recipient and duration. Tokens are escrowed in the contract.",
+  },
+  {
+    number: "02",
+    title: "Continuous Flow",
+    description:
+      "ratePerSecond = deposit / duration tokens unlock each second, starting from the stream's start time.",
+  },
+  {
+    number: "03",
+    title: "Withdraw Anytime",
+    description:
+      "Recipient claims their earned balance whenever they want. Only withdrawable amount is available.",
+  },
+  {
+    number: "04",
+    title: "Cancel & Refund",
+    description:
+      "Sender cancels at any time. Both parties receive their pro-rata share of tokens instantly.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
+    <div className="min-h-screen bg-[#050508]">
+      {/* Hero */}
+      <section className="relative overflow-hidden">
+        {/* Background glow */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124,58,237,0.15) 0%, transparent 60%)",
+          }}
         />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 text-center relative z-10">
+          {/* Live badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-sm font-medium mb-8 animate-fade-in">
+            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+            Streaming live on Base Sepolia
+          </div>
+
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-white leading-none tracking-tight animate-slide-up">
+            Money Flows
+            <br />
+            <span className="bg-gradient-to-r from-violet-400 via-purple-400 to-fuchsia-400 bg-clip-text text-transparent">
+              Continuously.
+            </span>
+          </h1>
+
+          <p className="mt-6 text-lg sm:text-xl text-white/50 max-w-2xl mx-auto leading-relaxed animate-slide-up-delay">
+            Create token streams that release every second. Recipients withdraw anytime.
+            Senders cancel anytime.
+          </p>
+
+          {/* Feature chips */}
+          <div className="flex flex-wrap gap-3 justify-center mt-8 animate-slide-up-delay-2">
+            {[
+              { icon: "⏱", label: "Per-second precision" },
+              { icon: "✕", label: "Cancel anytime" },
+              { icon: "↓", label: "Withdraw anytime" },
+            ].map((chip) => (
+              <div
+                key={chip.label}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white/60 text-sm"
+              >
+                <span className="text-violet-400">{chip.icon}</span>
+                {chip.label}
+              </div>
+            ))}
+          </div>
+
+          {/* Faucet inline */}
+          <div className="flex justify-center mt-8 animate-slide-up-delay-3">
+            <FaucetButton />
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </section>
+
+      {/* Main content */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-8">
+        {/* Create Stream Form */}
+        <CreateStreamForm />
+
+        {/* Stream List */}
+        <section>
+          <h2 className="text-xl font-semibold text-white mb-5">Your Streams</h2>
+          <StreamList />
+        </section>
+
+        {/* Protocol Mechanics */}
+        <section className="mt-16 pt-16 border-t border-white/5">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-white">Protocol Mechanics</h2>
+            <p className="text-white/40 mt-3 text-sm">How StreamX distributes tokens in real time</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {steps.map((step) => (
+              <div
+                key={step.number}
+                className="rounded-2xl bg-white/[0.02] border border-white/10 p-6 hover:bg-white/[0.04] transition-colors"
+              >
+                <div className="text-4xl font-bold text-violet-500/30 mb-3 font-mono">
+                  {step.number}
+                </div>
+                <h3 className="text-white font-semibold mb-2">{step.title}</h3>
+                <p className="text-white/40 text-sm leading-relaxed">{step.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="pt-8 border-t border-white/5 text-center text-white/20 text-xs">
+          StreamX — Real-time Token Streaming Protocol on Base Sepolia
+        </footer>
+      </div>
     </div>
   );
 }
